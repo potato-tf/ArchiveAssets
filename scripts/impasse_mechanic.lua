@@ -7,12 +7,11 @@ encoreNo = 0
 --Hello there :)
 
 function OnWaveInit(wave)
-    for _, player in pairs(ents.GetAllPlayers()) do
-
-        timer.Simple(1, function()
+    timer.Simple(1.0, function()
+        for _, player in pairs(ents.GetAllPlayers()) do
             player:AcceptInput("$PlaySoundToSelf", ")weapons/recon_ping.wav")
-        end)
-    end
+        end
+    end)
 
     if wave == 1 or wave == 7 then
         killCycle()
