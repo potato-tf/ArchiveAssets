@@ -496,9 +496,13 @@ PopExt.AddRobotTag("drone", {
     },
 
     OnDeath = function(bot, params) {
-        EntFireByHandle(bot,"$ShowToAll",null,0,bot,bot)
+       EntFireByHandle(bot,"$ShowToAll",null,0,bot,bot)
        NetProps.SetPropString(bot, "m_iName", "")
-       delete bot.GetScriptScope().PlayerThinkTable.takeDamageIfNearbyFix
+
+       if ("takeDamageIfNearbyFix" in bot.GetScriptScope().PlayerThinkTable)
+          // I think PopExt+ clears PlayerThinkTables on wave complete before this hook can run.
+          delete bot.GetScriptScope().PlayerThinkTable.takeDamageIfNearbyFix
+
        bot.KeyValueFromString("rendermode", "1")
        bot.SetGravity(1.0)
     },
@@ -1506,6 +1510,7 @@ Contact.CreateLaser <- function(projectile) {
 
 // ///////////////////// Debug ///////////////////
 // Setting a error handler allows us to view vscript error messages, even if we are not testing locally i.e. on potato testing server
+/*
 Contact.DebugSteamIds <- {}
 Contact.DebugSteamIds["[U:1:1086491858]"] <- 1 //Table
 Contact.DebugSteamIds["[U:1:66915592]"] <- 1 //Claudz
@@ -1540,3 +1545,4 @@ seterrorhandler(function(e)
 		}
 	}
 })
+*/
